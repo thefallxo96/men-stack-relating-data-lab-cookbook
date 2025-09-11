@@ -39,14 +39,18 @@ app.use(passUserToView);
 // Controllers
 const authController = require("./controllers/auth.js");
 const foodsController = require("./controllers/foods.js");
+const recipesController = require("./controllers/recipes.js"); // ✅ add this
 
 app.use("/auth", authController);
 app.use(isSignedIn); // protect routes below
 app.use("/users/:userId/foods", foodsController);
+app.use("/recipes", recipesController); // ✅ mount recipes controller
 
 // Root route
 app.get("/", (req, res) => {
   res.render("index.ejs");
 });
 
-app.listen(port, () => console.log(`🚀 Server running on http://localhost:${port}`));
+app.listen(port, () =>
+  console.log(`🚀 Server running on http://localhost:${port}`)
+);
