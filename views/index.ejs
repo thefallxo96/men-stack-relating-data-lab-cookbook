@@ -8,3 +8,23 @@
   <h1>Welcome to CookBook</h1>
 </body>
 </html>
+
+<%- include('../partials/_navbar.ejs') %>
+<h1>My Recipes</h1>
+<a href="/recipes/new">Add New Recipe</a>
+
+<% if (recipes.length) { %>
+  <ul>
+    <% recipes.forEach(recipe => { %>
+      <li>
+        <a href="/recipes/<%= recipe._id %>"><%= recipe.name %></a>
+        <form action="/recipes/<%= recipe._id %>?_method=DELETE" method="POST">
+          <button>Delete</button>
+        </form>
+        <a href="/recipes/<%= recipe._id %>/edit">Edit</a>
+      </li>
+    <% }) %>
+  </ul>
+<% } else { %>
+  <p>You have not created any recipes yet.</p>
+<% } %>

@@ -1,5 +1,4 @@
 const express = require('express');
-const router = express.Router();
 const User = require('../models/user.js');
 const bcrypt = require('bcrypt');
 
@@ -49,6 +48,25 @@ router.get('/sign-out', (req, res) => {
   req.session.destroy(() => {
     res.redirect('/');
   });
+});
+
+module.exports = router;
+const express = require('express');
+const router = express.Router();
+const User = require('../models/user');
+const Recipe = require('../models/recipe');
+
+// Index: list all users
+router.get('/', async (req, res) => {
+  const users = await User.find();
+  res.render('users/index.ejs', { users });
+});
+
+// Show: list a single user's recipes
+router.get('/:id', async (req, res) => {
+  const user = await User.findById(req.params.id);
+  const recipes = await Recipe.find({ owner: user._id });
+  res.render('users/show.ejs', { user, recipes });
 });
 
 module.exports = router;
